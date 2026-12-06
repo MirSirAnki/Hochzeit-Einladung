@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kamilla &amp; Leon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* VOICE: zart, festlich, ruhig – wie die gedruckte Karte.
+   IDEA: die Klappkarte selbst, aufgeschlagen: Bordeaux-Umschlag, cremefarbenes Innenblatt.
+   PICTURE: das florale Titelblatt der Karte, groß; später die Bar-Illustration der Location.
+   COLOUR/TYPE: Bordeaux #561b2a, Creme #f7f0e6, Weinrot-Tinte #561b2a; Cormorant Garamond + Pinyon Script.
+   LAYOUT: eine Spalte, schmale Satzbreite, Abschnitte als Kartenblätter mit gekerbtem Rahmen. */
+:root{color-scheme:light;--wine:#561b2a;--cream:#f7f0e6;--paper:#f7f0e6;--ink:#561b2a;--soft:#8a5a63;--line:#561b2a;--field:#fffdf9}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 18px/1.55 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
+h2{font-weight:700;font-size:clamp(30px,6vw,40px);line-height:1.05;letter-spacing:.02em;margin:0 0 .3em;text-wrap:balance;text-align:center;text-transform:uppercase}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}
+.sheet{max-width:640px;margin:0 auto;background:var(--paper);border:1.5px solid var(--line);border-radius:22px;padding:clamp(28px,5vw,52px) clamp(20px,5vw,48px);position:relative}
+.sheet::before{content:"";position:absolute;inset:7px;border:1px solid color-mix(in srgb,var(--line) 35%,transparent);border-radius:16px;pointer-events:none}
+.rule{width:96px;height:1.5px;background:var(--line);margin:22px auto;border:0}
+/* Rahmen wie auf der Einladung: Ecken aus zwei Bögen mit Spitze */
+.sheet{border:0!important;background:transparent!important}
+.sheet::before{inset:0!important;border:30px solid transparent!important;border-radius:0!important;border-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22 viewBox=%220 0 120 120%22%3E%3Cpath d=%22M1.5,92.5L1.5,27.5A13,13 0 0 1 14.5,14.5A13,13 0 0 1 27.5,1.5L92.5,1.5A13,13 0 0 1 105.5,14.5A13,13 0 0 1 118.5,27.5L118.5,92.5A13,13 0 0 1 105.5,105.5A13,13 0 0 1 92.5,118.5L27.5,118.5A13,13 0 0 1 14.5,105.5A13,13 0 0 1 1.5,92.5Z%22 fill=%22none%22 stroke=%22%23561b2a%22 stroke-width=%221.6%22/%3E%3C/svg%3E") 30 stretch!important}
+.rsvp .sheet::before{border-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22 viewBox=%220 0 120 120%22%3E%3Cpath d=%22M1.5,92.5L1.5,27.5A13,13 0 0 1 14.5,14.5A13,13 0 0 1 27.5,1.5L92.5,1.5A13,13 0 0 1 105.5,14.5A13,13 0 0 1 118.5,27.5L118.5,92.5A13,13 0 0 1 105.5,105.5A13,13 0 0 1 92.5,118.5L27.5,118.5A13,13 0 0 1 14.5,105.5A13,13 0 0 1 1.5,92.5Z%22 fill=%22none%22 stroke=%22%23f7f0e6%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M6.5,89.5L6.5,30.5A12,12 0 0 1 18.5,18.5A12,12 0 0 1 30.5,6.5L89.5,6.5A12,12 0 0 1 101.5,18.5A12,12 0 0 1 113.5,30.5L113.5,89.5A12,12 0 0 1 101.5,101.5A12,12 0 0 1 89.5,113.5L30.5,113.5A12,12 0 0 1 18.5,101.5A12,12 0 0 1 6.5,89.5Z%22 fill=%22none%22 stroke=%22%233a0f1a%22 stroke-width=%221%22/%3E%3C/svg%3E") 30 stretch!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--wine);color:#f7f0e6;padding:clamp(20px,4vw,48px) 16px clamp(36px,5vw,56px);text-align:center}
+.card{display:block;width:min(100%,540px,calc(88svh*.702));height:auto;margin:0 auto;animation:rise 1.2s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.count{margin:30px auto 0;display:flex;justify-content:center;gap:clamp(14px,4vw,34px);font-variant-numeric:lining-nums}
+.count div{min-width:58px}.count b{display:block;font-size:clamp(30px,7vw,42px);font-weight:500;line-height:1}
+.count span{font-size:15px;opacity:.8}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 28px;margin-top:28px;border-radius:999px;background:#f7f0e6;color:#561b2a;font:600 18px/1 "Cormorant Garamond",serif;text-decoration:none;letter-spacing:.06em}
+.cta:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #c98a6b;outline-offset:3px}
+.hero small{display:block;margin-top:12px;font-size:16px;opacity:.85;font-style:italic}
+</style>
+<header class="hero">
+  <img class="card" src="cover.jpg" width="780" height="1111" alt="Einladung zu unserer Hochzeit – Kamilla &amp; Leon, 06. März 2027">
+  <div class="count" id="count" aria-label="Countdown bis zur Hochzeit">
+    <div><b id="cd-d">–</b><span>Tage</span></div>
+    <div><b id="cd-h">–</b><span>Stunden</span></div>
+    <div><b id="cd-m">–</b><span>Minuten</span></div>
+  </div>
+  <a class="cta" href="#zusage">Jetzt zu- oder absagen</a>
+  <small>Bitte bis zum 15. Januar 2027</small>
+</header>
+
+
+<style>
+.lead{text-align:center;font-style:italic;font-size:clamp(20px,4.4vw,24px);line-height:1.4;margin:0}
+.bar{display:block;width:min(100%,460px);height:auto;margin:30px auto 8px;border-radius:8px}
+h3{font-size:clamp(26px,5vw,32px);font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin:24px 0 6px;text-align:center;line-height:1.1}
+.place{text-align:center;margin:0}
+.place .time{font-weight:700;font-size:21px;letter-spacing:.05em;white-space:nowrap}
+.place .name{font-size:22px;letter-spacing:.08em;text-transform:uppercase}
+.place i{display:block;font-size:19px}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
+.cal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;max-width:420px;margin:10px auto 0}
+.cal .pill{justify-content:center;gap:5px;padding:8px 6px;font-size:clamp(14px,4vw,16px);white-space:nowrap}.cal .pill svg{width:16px;height:16px}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border:1.5px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:17px}
+.pill:hover{background:color-mix(in srgb,var(--line) 10%,transparent)}
+.pill svg{width:18px;height:18px;flex:none}
+.park{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;margin-top:30px;padding-top:22px;border-top:1px solid color-mix(in srgb,var(--line) 30%,transparent)}
+.picon{width:44px;height:44px;border:1.5px solid var(--line);border-radius:8px;display:grid;place-items:center;font-size:26px;line-height:1}
+.park b{font-size:19px;letter-spacing:.04em}.park i{display:block}
+.park a{color:var(--ink);font-size:16px}
+</style>
+<section class="band" id="feier">
+  <div class="sheet">
+    <h2>Wir feiern unsere Hochzeit</h2>
+    <p class="lead">und laden Euch herzlich ein,<br>diesen besonderen Tag mit uns zu feiern!</p>
+    <img class="bar" src="bar.jpg" width="910" height="740" alt="Illustration der Bar im Emma Metzler mit Weinregal und Lichterkette">
+    <h3>Location</h3>
+    <p class="place">
+      <span class="time">Samstag · 18:00 Uhr</span><br>
+      <span class="name">Emma Metzler</span>
+      <i>Schaumainkai 17</i>
+      <i>60594 Frankfurt am Main</i>
+    </p>
+    <div class="links">
+      <a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Emma%20Metzler%2C%20Schaumainkai%2017%2C%2060594%20Frankfurt%20am%20Main" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Route planen</a>
+    </div>
+    <div class="cal">
+      <a class="pill" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Hochzeit%20Kamilla%20%26%20Leon&amp;dates=20270306T180000/20270307T020000&amp;ctz=Europe/Berlin&amp;location=Emma%20Metzler%2C%20Schaumainkai%2017%2C%2060594%20Frankfurt%20am%20Main" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Google Kalender</a>
+      <a class="pill" href="hochzeit.ics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Apple Kalender</a>
+    </div>
+    <div class="park">
+      <div class="picon" aria-hidden="true">P</div>
+      <div>
+        <b>PARKEN: Parkhaus Alt-Sachsenhausen</b>
+        <i>Walter-Kolb-Straße 16, 60594 Frankfurt am Main</i>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Parkhaus%20Alt-Sachsenhausen%2C%20Walter-Kolb-Stra%C3%9Fe%2016%2C%2060594%20Frankfurt" target="_blank" rel="noopener">Parkhaus in Karten öffnen</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.info{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;align-items:start;margin-top:26px}
+.info svg{width:64px;height:auto;color:var(--ink)}
+.info h4{margin:0;font-size:21px;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+.info p{margin:2px 0 0;font-style:italic;font-size:19px;line-height:1.5}
+</style>
+<section class="band" id="info" style="padding-top:0">
+  <div class="sheet">
+    <h2>Gut zu wissen</h2>
+    <div class="info">
+      <svg viewBox="0 0 64 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M27 12 6 3c-3 0-4 4-4 13s1 13 4 13l21-9zM37 12 58 3c3 0 4 4 4 13s-1 13-4 13l-21-9z"/><rect x="26" y="10" width="12" height="12" rx="3"/></svg>
+      <div><h4>Dresscode</h4><p>Festlich elegant</p></div>
+    </div>
+    <div class="info">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="24" width="48" height="12"/><rect x="12" y="36" width="40" height="24"/><path d="M32 24v36M32 24c-6-12-18-14-16-6s16 6 16 6zM32 24c6-12 18-14 16-6s-16 6-16 6z"/></svg>
+      <div><h4>Geschenk</h4><p>Das schönste Geschenk ist, diesen besonderen Tag mit euch zu feiern. Wenn ihr uns darüber hinaus eine Freude machen möchtet, freuen wir uns über ein Kuvert für unsere gemeinsame Zukunft.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.rsvp{background:var(--wine);color:#f7f0e6}
+.rsvp .sheet{--line:#f7f0e6;background:transparent;color:#f7f0e6}
+.rsvp .lead{margin-bottom:26px}
+.rsvp .due{display:block;font-style:normal;font-weight:700;font-size:24px;letter-spacing:.05em;margin-top:6px}
+.go{text-align:center}
+.send{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 36px;border-radius:999px;background:#f7f0e6;color:#561b2a;font:700 21px/1 "Cormorant Garamond",serif;letter-spacing:.08em;text-decoration:none}
+.send[hidden]{display:none}
+.soon{font-style:italic;font-size:20px;margin:0}
+.small{font-size:16px;opacity:.8;font-style:italic;margin:14px 0 0}
+</style>
+<section class="band rsvp" id="zusage">
+  <div class="sheet">
+    <h2>Seid ihr dabei?</h2>
+    <p class="lead">Bitte gebt uns bis zum<span class="due">15. Januar 2027</span>eine Rückmeldung, ob ihr dabei sein könnt.</p>
+
+    <div class="go">
+      <a class="send" id="formlink" href="https://tally.so/r/1WlkEO" target="_blank" rel="noopener">Zum Antwortformular</a>
+      <p class="soon" id="soon" hidden>Das Antwortformular wird in Kürze freigeschaltet.</p>
+      <p class="small">Das Formular öffnet sich in einem neuen Fenster und dauert nur eine Minute.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{text-align:center;padding:40px 16px 56px;font-style:italic;font-size:19px}
+footer .paar{display:block;width:min(100%,560px);height:auto;margin:0 auto 28px;border-radius:4px}
+footer .nums{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;font-style:normal;margin-top:8px}
+footer a{color:var(--ink);white-space:nowrap}
+footer .sig{display:block;width:min(88%,400px);height:auto;margin:28px auto 0}
+</style>
+
+<footer>
+  <img class="paar" src="paar.jpg" width="1100" height="880" alt="Kamilla und Leon, Arm in Arm, lächelnd" loading="lazy">
+  Wir freuen uns auf Euch! Bei Fragen erreicht Ihr uns unter folgenden Nummern.
+  <div class="nums">
+    <span>Kamilla: <a href="tel:+491734800700">0173 4800 700</a></span>
+    <span>Leon: <a href="tel:+4915780998378">01578 0998378</a></span>
+  </div>
+  <img class="sig" src="names.png" width="728" height="108" alt="Kamilla &amp; Leon">
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const WEDDING=new Date(2027,2,6,18,0,0);
+function tick(){
+  let ms=WEDDING-new Date();
+  if(ms<=0){$('count').innerHTML='<div style="font-size:24px">Heute ist der große Tag!</div>';return}
+  const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
+  $('cd-d').textContent=d;$('cd-h').textContent=h;$('cd-m').textContent=m;
+}
+tick();const timer=setInterval(tick,30000);
+
+const FORM_URL='https://tally.so/r/1WlkEO';
+if(/^https:\/\/(tally\.so|docs\.google\.com\/forms|forms\.gle)\//.test(FORM_URL)){$('formlink').href=FORM_URL;$('formlink').hidden=false;$('soon').hidden=true}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kamilla und Leon//Hochzeit//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hochzeit-kamilla-leon-20270306@kamilla-und-leon.netlify.app
+DTSTAMP:20261206T160000Z
+DTSTART:20270306T170000Z
+DTEND:20270307T010000Z
+SUMMARY:Hochzeit Kamilla & Leon
+LOCATION:Emma Metzler\, Schaumainkai 17\, 60594 Frankfurt am Main
+DESCRIPTION:Dresscode: festlich elegant. Parken: Parkhaus Alt-Sachsenhausen\, Walter-Kolb-Straße 16.
+END:VEVENT
+END:VCALENDAR
